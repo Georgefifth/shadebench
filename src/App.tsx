@@ -1,5 +1,5 @@
 import { Shelter } from './components/Shelter';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Check,
@@ -221,6 +221,14 @@ export default function App() {
   }, [copyState]);
 
   const resultVisible = mode === 'site' && !shareError && !notice && applied !== null;
+  const inspectorRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (resultVisible) {
+      inspectorRef.current?.scrollTo(0, 0);
+      window.scrollTo(0, 0);
+    }
+  }, [resultVisible, savedInputs]);
+
   const selectedSample =
     resultVisible && applied ? applied.result.samples[applied.selection.sampleIndex] : null;
   const planGeom = useMemo(() => buildSiteGeometry(savedInputs), [savedInputs]);
@@ -786,7 +794,7 @@ export default function App() {
           </footer>
         </section>
 
-        <aside className="inspector" aria-label="Comparison controls and results">
+        <aside ref={inspectorRef} className="inspector" aria-label="Comparison controls and results">
           {shareError ? (
             <div className="view view-notice">
               <div className="view-top">
