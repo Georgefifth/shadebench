@@ -71,7 +71,7 @@ function WitnessLine({ a, b, tr }: { a: Vec2; b: Vec2; tr: ReturnType<typeof com
 }
 
 function niceScaleMeters(scale: number): number {
-  const candidates = [0.25, 0.5, 1, 2, 3, 5];
+  const candidates = [0.25, 0.5, 1];
   let chosen = 0.25;
   for (const candidate of candidates) {
     if (scale * candidate <= 96) chosen = candidate;

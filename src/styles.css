@@ -225,7 +225,7 @@ button {
   white-space: nowrap;
 }
 
-.legend-swatch {
+.legend-swatch { border-radius: 50%;
   width: 14px;
   height: 14px;
   border-radius: 3px;
@@ -1236,7 +1236,7 @@ button {
     display: inline;
   }
 
-  .legend-swatch {
+  .legend-swatch { border-radius: 50%;
     width: 12px;
     height: 12px;
   }
@@ -1459,16 +1459,12 @@ canvas.shelter-preview {
   padding: 4px 12px;
 }
 .view-toggle {
-  position: absolute;
-  z-index: 2;
-  left: 32px;
-  top: 60px;
   font-weight: 600;
   font-size: 14px;
   box-shadow: var(--shadow-sm);
 }
 .view-toggle:hover, .wait-trigger:hover { border-color: var(--text-muted); }
 @media (max-width: 760px) {
-  .view-toggle { left: 20px; top: 44px; padding: 4px 8px; }
+  .view-toggle { padding: 4px 8px; }
   .mobile-time { padding: 1px 6px; }
 }

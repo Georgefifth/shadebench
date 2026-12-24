@@ -730,6 +730,7 @@ export default function App() {
         <section className="drawing-panel" aria-label="Ground plan">
           <div className="plan-header">
             <span className="plan-title">{preview ? 'Roof only · 16:02:30' : 'Ground plan · north up'}</span>
+          {canPreview ? <button className="view-toggle" type="button" onClick={() => setShowPlan(!showPlan)}>{preview ? 'View plan' : 'View shelter'}</button> : (
             <div className="legend" aria-label="Drawing legend">
               <span className="legend-item">
                 <span className="legend-swatch legend-shadow" aria-hidden="true" />
@@ -741,10 +742,9 @@ export default function App() {
                 <span className="legend-long">Shaded waiting area</span>
                 <span className="legend-short">Shaded overlap</span>
               </span>
-            </div>
+            </div>)}
           </div>
 
-          {canPreview && <button className="view-toggle" type="button" onClick={() => setShowPlan(!showPlan)}>{preview ? 'View plan' : 'View shelter'}</button>}
           {preview ? <Shelter site={savedInputs} /> : <PlanView
             inputs={savedInputs}
             shade={planShade}
