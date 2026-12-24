@@ -1,0 +1,29 @@
+:root {
+  --bg-canvas: #eaf1f8;
+  --bg-surface: #ffffff;
+  --border-subtle: #c7d5e4;
+  --text-primary: #172d49;
+  --text-muted: #465d76;
+  --accent-primary: #af3818;
+  --accent-primary-ink: #ffffff;
+  --status-success: #096456;
+  --status-danger: #a52232;
+  --shade-fill: #87b1d7;
+  --font-display: "Chivo", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --type-label: 14px;
+  --type-body: 16px;
+  --type-display: 32px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 2px 8px #172d4910;
+  --shadow-lg: 0 12px 32px #172d491c;
+}
