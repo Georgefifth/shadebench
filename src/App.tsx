@@ -392,7 +392,9 @@ export default function App() {
     resultVisible && applied && selectedSample ? selectedSample.areas[applied.selection.option] : null;
   const footprint = resultVisible && applied ? applied.result.footprintArea : savedInputs.length * savedInputs.depth;
 
-  const preview = exampleSaved && !resultVisible && mode === "site" && !notice && !shareError;
+  const [showPlan, setShowPlan] = useState(false);
+  const canPreview = exampleSaved && !resultVisible && mode === "site" && !notice && !shareError;
+  const preview = canPreview && !showPlan;
   const caption = preview ? "Roof only at 16:02:30 Pacific. The hatching marks shaded waiting space. Compare end panels A and B for the full 20-minute wait." :
     resultVisible && applied && selectedSample && selectedArea !== null
       ? `Ground plan, north up. Waiting area ${savedInputs.length.toFixed(2)} × ${savedInputs.depth.toFixed(
@@ -698,10 +700,10 @@ export default function App() {
           <span className="topbar-site-meta">{headerMeta}</span>
         </div>
         <div className="topbar-right">
-          <span className="topbar-time">
+          <button className="topbar-time wait-trigger" type="button" onClick={() => mode === 'edit' ? setPendingFocus('start') : openEditor('start')}>
             <Clock size={15} aria-hidden="true" />
-            {dateLong} · {windowLabel}
-          </span>
+            {dateLong} · {windowLabel} ▾
+          </button>
           {mode === 'site' && <button type="button" className="text-btn new-location" onClick={handleNewSite}>New site</button>}
         </div>
       </header>
@@ -711,10 +713,9 @@ export default function App() {
           <div className="mobile-site-name">{headerName}</div>
           <div className="mobile-site-meta">{headerMeta}</div>
         </div>
-        <div className="mobile-time">
-          <div>{dateLong}</div>
-          <div>{windowLabel}</div>
-        </div>
+        <button className="mobile-time wait-trigger" type="button" onClick={() => mode === 'edit' ? setPendingFocus('start') : openEditor('start')}>
+          <strong>{dateLong} ▾</strong><br />{windowLabel}
+        </button>
       </div>
 
       <main className="workspace">
@@ -735,6 +736,7 @@ export default function App() {
             </div>
           </div>
 
+          {canPreview && <button className="view-toggle" type="button" onClick={() => setShowPlan(!showPlan)}>{preview ? 'View plan' : 'View shelter'}</button>}
           {preview ? <Shelter site={savedInputs} /> : <PlanView
             inputs={savedInputs}
             shade={planShade}
