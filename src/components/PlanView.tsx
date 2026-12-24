@@ -225,10 +225,10 @@ export function PlanView({
             <line className="scale-tick" x1={13} y1={6} x2={13} y2={16} />
             <line className="scale-tick" x1={13 + barPx / 2} y1={6} x2={13 + barPx / 2} y2={16} />
             <line className="scale-tick" x1={13 + barPx} y1={6} x2={13 + barPx} y2={16} />
-            <text className="scale-text" x={13} y={27} textAnchor="start">
+            <text className="scale-text" x={6} y={27} textAnchor="start">
               0
             </text>
-            <text className="scale-text" x={13 + barPx} y={27} textAnchor="end">
+            <text className="scale-text" x={20 + barPx} y={27} textAnchor="end">
               {scaleMeters} m
             </text>
           </g>

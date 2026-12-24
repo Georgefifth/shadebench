@@ -225,10 +225,10 @@ button {
   white-space: nowrap;
 }
 
-.legend-swatch { border-radius: 50%;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
+.legend-swatch {
+  width: 24px;
+  height: 10px;
+  border-radius: 5px;
   border: 1px solid;
   flex-shrink: 0;
 }
@@ -1236,9 +1236,9 @@ button {
     display: inline;
   }
 
-  .legend-swatch { border-radius: 50%;
-    width: 12px;
-    height: 12px;
+  .legend-swatch {
+    width: 20px;
+    height: 9px;
   }
 
   .plan-canvas-wrap {
@@ -1467,4 +1467,30 @@ canvas.shelter-preview {
 @media (max-width: 760px) {
   .view-toggle { padding: 4px 8px; }
   .mobile-time { padding: 1px 6px; }
+}
+
+@media (max-width: 760px) {
+  .view-result { gap: 6px; }
+  .view-result .options { flex-direction: row; }
+  .view-result .option-row {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 5px 2px;
+    gap: 2px;
+  }
+  .option-check { display: none; }
+  .option-name { flex: none; justify-content: center; font-size: 13px; gap: 3px; }
+  .option-tag { padding: 0 3px; font-size: 11px; }
+  .view-result .selected-block {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+  }
+  .view-result .result-eyebrow { display: none; }
+  .selected-figure { grid-row: 1 / 3; grid-column: 1; }
+  .selected-option, .selected-sub { grid-column: 2; }
+  .workspace:has(.view-result) .plan-canvas-wrap { flex-basis: 196px; height: 196px; }
 }

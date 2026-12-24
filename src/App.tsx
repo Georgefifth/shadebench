@@ -403,7 +403,7 @@ export default function App() {
   const [showPlan, setShowPlan] = useState(false);
   const canPreview = exampleSaved && !resultVisible && mode === "site" && !notice && !shareError;
   const preview = canPreview && !showPlan;
-  const caption = preview ? "Roof only at 16:02:30 Pacific. The hatching marks shaded waiting space. Compare end panels A and B for the full 20-minute wait." :
+  const caption = preview ? "Roof only at 16:02:30 Pacific. Only the hatched strip inside the waiting area counts. Blue shadow outside it adds no coverage." :
     resultVisible && applied && selectedSample && selectedArea !== null
       ? `Ground plan, north up. Waiting area ${savedInputs.length.toFixed(2)} × ${savedInputs.depth.toFixed(
           2,
@@ -608,32 +608,6 @@ export default function App() {
           </div>
         </div>
 
-        <button type="button" className="btn-primary" data-testid="copy" onClick={handleCopy}>
-          <Copy size={18} aria-hidden="true" />
-          Copy comparison
-        </button>
-
-        <div className="copy-region" aria-live="polite">
-          {copyState.status === 'copied' && (
-            <p className="copy-status">
-              <Check size={16} aria-hidden="true" />
-              Link copied.
-            </p>
-          )}
-          {copyState.status === 'fallback' && copyState.url && (
-            <div className="copy-fallback">
-              <p>Clipboard access was blocked. Select and copy this link:</p>
-              <input
-                ref={fallbackInputRef}
-                readOnly
-                value={copyState.url}
-                aria-label="Comparison link"
-                onFocus={(event) => event.currentTarget.select()}
-              />
-            </div>
-          )}
-        </div>
-
         <div className="weakest-line">
           <span className="weakest-dot" aria-hidden="true" />
           Least shade {formatArea(selected.min)} at {selected.minTimeLabel}
@@ -671,6 +645,32 @@ export default function App() {
               </button>
             );
           })}
+        </div>
+
+        <button type="button" className="btn-primary" data-testid="copy" onClick={handleCopy}>
+          <Copy size={18} aria-hidden="true" />
+          Copy comparison
+        </button>
+
+        <div className="copy-region" aria-live="polite">
+          {copyState.status === 'copied' && (
+            <p className="copy-status">
+              <Check size={16} aria-hidden="true" />
+              Link copied.
+            </p>
+          )}
+          {copyState.status === 'fallback' && copyState.url && (
+            <div className="copy-fallback">
+              <p>Clipboard access was blocked. Select and copy this link:</p>
+              <input
+                ref={fallbackInputRef}
+                readOnly
+                value={copyState.url}
+                aria-label="Comparison link"
+                onFocus={(event) => event.currentTarget.select()}
+              />
+            </div>
+          )}
         </div>
 
         <div className="wait-shortcuts" role="group" aria-label="Change wait start">
